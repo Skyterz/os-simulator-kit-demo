@@ -1,0 +1,24 @@
+.worksheet { grid-template-columns: minmax(0, 1fr) var(--right, 236px); }
+.plot { overflow-x: auto; background: var(--lane); border-right: 1px solid var(--rule); }
+.worksheet .results { border-left: 0; }
+.frames-table th:first-child { position: sticky; left: 0; z-index: 1; width: 92px; background: var(--sheet); border-right: 1px solid var(--rule); font-size: 15px; }
+.frames-table thead th { font: 600 17px/1 var(--font-figures); background: var(--sheet); }
+.frames-table td { border-left: 1px solid var(--grid); }
+.frames-table td:nth-child(2) { border-left: 0; }
+.frames-table tfoot th, .frames-table tfoot td { border-bottom: 0; }
+.frames-table .fault { font-weight: 700; }
+.frames-table .now { background: var(--accent-soft); }
+.frames-table .empty { color: var(--ink-soft); height: 176px; }
+.frames-table input { width: 36px; padding: 0; text-align: center; }
+.cell { display: inline-grid; place-items: center; min-width: 32px; height: 30px; padding: 0 4px; font: 600 17px/1 var(--font-figures); forced-color-adjust: none; }
+.cell:not(.load, .hit) { font-weight: 400; color: var(--ink-soft); }
+.cell.load { background: var(--accent); color: var(--on-accent); }
+.cell.hit { border: 2px solid var(--accent); }
+.legend .cell { min-width: 24px; height: 22px; margin-right: 6px; font-size: 14px; }
+.results tr:last-child th, .results tr:last-child td { border-bottom: 0; }
+.results th { text-align: left; padding-left: 16px; }
+.results tr:first-child td { font: 600 24px/1 var(--font-figures); }
+.compare .strip { display: flex; }
+.strip span { flex: 0 1 34px; min-width: 14px; height: 28px; display: grid; place-items: center; font: 14px/1 var(--font-figures); border: 1px solid var(--edge); margin-right: -1px; }
+.strip .fault { background: var(--accent); border-color: var(--accent); border-right-color: var(--sheet); color: var(--on-accent); font-weight: 600; forced-color-adjust: none; }
+@media (max-width: 1080px) { .worksheet { grid-template-columns: minmax(0, 1fr); } .plot { border-right: 0; } .results { border-top: 1px solid var(--rule); } }

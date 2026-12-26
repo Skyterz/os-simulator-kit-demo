@@ -1,0 +1,41 @@
+.worksheet { grid-template-columns: 300px minmax(0, 1fr); }
+.inputs input { width: 100%; text-align: center; }
+.inputs th:first-child { width: 72px; }
+.inputs tr > :last-child:not([colspan]) { width: 48px; }
+.inputs .remove { width: 36px; min-height: 36px; padding: 0; border-color: transparent; font-size: 20px; line-height: 1; color: var(--ink-soft); background: none; }
+.inputs .remove:hover { border-color: var(--edge); color: var(--ink); }
+.inputs tfoot td { border-bottom: 0; }
+.inputs tfoot button { width: calc(100% - 16px); min-height: 34px; }
+.inputs tr[aria-current] > * { background: var(--accent-soft); }
+.inputs tr[aria-current] th { box-shadow: inset 4px 0 var(--accent); }
+.inputs ::placeholder { color: var(--ink-soft); opacity: 1; font-size: 14px; }
+.field #address { width: 130px; }
+.field #pageSize { width: 96px; }
+.working { background: var(--lane); min-width: 0; border-left: 1px solid var(--rule); }
+.working ol { list-style: none; counter-reset: step; }
+.working li { counter-increment: step; padding: 16px 20px 18px; border-bottom: 1px solid var(--rule); }
+.working li h2 { font-size: 16px; }
+.working li h2::before { content: counter(step) ". "; }
+.sum { font: 600 21px/1.4 var(--font-figures); overflow-wrap: anywhere; margin-top: 2px; }
+.binary { color: var(--ink-soft); font-size: 15px; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.binary b { color: var(--on-accent); background: var(--accent); padding: 1px 5px; }
+.binary span { border: 1px solid var(--edge); padding: 0 5px; }
+.strip-row { display: grid; grid-template-columns: 100px minmax(0, 1fr); align-items: center; margin-top: 12px; }
+.strip-name { font-weight: 600; padding-bottom: 20px; }
+.memory { position: relative; height: 32px; margin-bottom: 20px; border: 1px solid var(--edge); background: var(--sheet); forced-color-adjust: none; }
+.offset { height: 100%; background: var(--accent-soft); }
+.marker { position: absolute; top: -4px; bottom: -4px; border-left: 3px solid var(--accent); margin-left: -1px; }
+.marker b { position: absolute; top: 8px; left: 7px; font: 600 17px/1.3 var(--font-figures); }
+.marker.before b { left: auto; right: 9px; }
+.from, .to { position: absolute; top: 34px; font-size: 13px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.to { right: 0; }
+.answer { padding: 16px 20px; font-size: 18px; }
+.answer b { font: 600 26px/1.2 var(--font-figures); }
+.fault { margin-top: 6px; padding: 10px 14px; border-left: 4px solid var(--wrong); background: var(--wrong-soft); color: var(--wrong); font-weight: 600; }
+.empty { padding: 56px 20px; text-align: center; color: var(--ink-soft); }
+@media (max-width: 760px) {
+  .worksheet { grid-template-columns: minmax(0, 1fr); }
+  .working { border-left: 0; border-top: 1px solid var(--rule); }
+  .strip-row { grid-template-columns: minmax(0, 1fr); }
+  .strip-name { padding-bottom: 8px; }
+}

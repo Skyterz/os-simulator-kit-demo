@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title.paging">Page replacement simulator</title>
+  <meta name="description" content="Compare FIFO, LRU and OPT page replacement with your own references. Follow every page fault step by step and check your answers in practice mode.">
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/kit.css">
+  <link rel="stylesheet" href="assets/css/paging.css">
+  <link rel="stylesheet" href="assets/css/print.css">
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/core/rules.js"></script>
+  <script src="assets/js/core/paging.js"></script>
+  <script src="assets/js/ui/kit.js"></script>
+  <script src="assets/js/ui/paging.js" defer></script>
+</head>
+<body data-page="paging">
+  <noscript>This simulator needs JavaScript.</noscript>
+  <header class="kit-header"></header>
+  <main>
+    <div class="page-head">
+      <div>
+        <h1 data-i18n="name.paging"></h1>
+        <p id="intro"></p>
+      </div>
+      <div class="tools" id="tools"></div>
+    </div>
+
+    <fieldset class="modes" id="modes"></fieldset>
+    <section class="sheet" data-i18n-label="name.paging">
+      <div class="sheet-options">
+        <fieldset class="choices" id="algorithms"></fieldset>
+        <div class="field">
+          <label for="frames" data-i18n="paging.field.frames"></label>
+          <input type="text" id="frames" inputmode="numeric" autocomplete="off" maxlength="60" aria-describedby="errors">
+        </div>
+        <div class="field wide">
+          <label for="references" data-i18n="paging.field.references"></label>
+          <input type="text" id="references" inputmode="text" autocomplete="off" maxlength="800" aria-describedby="errors">
+        </div>
+        <p class="rule" id="rule"></p>
+      </div>
+      <ul class="errors" id="errors" hidden></ul>
+      <div class="worksheet">
+        <div class="plot" id="plot" tabindex="0" role="group" data-i18n-label="paging.table">
+          <table class="frames-table" id="frames-table"></table>
+        </div>
+        <table class="results" id="results"></table>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="player practice-bar" id="practice-bar" hidden></div>
+      <div class="player" id="player-bar">
+        <div id="player" class="player-controls"></div>
+        <p class="narration" id="narration"></p>
+      </div>
+    </section>
+
+    <section class="sheet" id="compare-section">
+      <h2 data-i18n="paging.compare"></h2>
+      <div class="scroll" tabindex="0" role="group" data-i18n-label="paging.compare">
+        <table class="compare" id="compare"></table>
+      </div>
+    </section>
+
+    <section class="sheet" id="steps-section">
+      <h2 data-i18n="player.all"></h2>
+      <ol class="steps" id="steps"></ol>
+    </section>
+
+    <section class="conventions">
+      <h2 data-i18n="common.rules"></h2>
+      <p data-i18n="paging.conventions"></p>
+    </section>
+  </main>
+</body>
+</html>

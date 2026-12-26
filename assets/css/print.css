@@ -1,0 +1,30 @@
+@page { margin: 14mm; }
+@media print {
+  :root, :root[data-theme] { color-scheme: light; --page: #ffffff; --sheet: #ffffff; }
+  body { font-size: 12px; }
+  .kit-header, .page-head p, .tools, .conventions, .modes, .player, .practice-bar, .steps button::before,
+  .inputs .remove, .inputs tfoot button, .cursor { display: none !important; }
+  main { padding: 1px; max-width: none; }
+  .sheet { border-color: var(--edge); }
+  .sheet-options .choices label:not(:has(:checked)) { display: none; }
+  .worksheet { --row: 30px; }
+  .worksheet, #compare-section, .steps li { break-inside: avoid; }
+  .track .seg { top: 6px; bottom: 6px; }
+  .track .seg.wait { top: 12px; bottom: 12px; }
+  .plot, .scroll, .steps, .disk { overflow: visible; max-height: none; }
+  .plot-inner, .frames-table, .stripes { min-width: 0 !important; }
+  .frames-table th:first-child { position: static; width: 70px; }
+  .frames-table .cell { min-width: 24px; height: 22px; font-size: 12px; }
+  .frames-table th:first-child { font-size: 11px; }
+  .sheet-options, .note, .rule { font-size: 12px; }
+  .files button { min-height: 0; border: 0; }
+  .compare { min-width: 0; --row: 30px; }
+  .compare .track { height: 30px; }
+  .compare .best small { display: inline; margin-left: 4px; }
+  .compare th:first-child { width: 130px; }
+  .compare td:not(.chart), .compare thead th:not(:first-child, .chart) { width: 78px; }
+  .steps button { min-height: 0; padding-block: 4px; }
+  .steps button[aria-current] { background: none; box-shadow: none; font-weight: 400; }
+  input[type="text"] { border-color: var(--rule); height: 24px; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

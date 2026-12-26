@@ -1,0 +1,35 @@
+/* One row per process: its data, its lane in time and its results share the same row height. */
+.inputs { border-right: 1px solid var(--rule); }
+.inputs input { width: 100%; text-align: center; }
+.inputs th:first-child, .inputs td:first-child { width: 52px; }
+.inputs th:last-child, .inputs td:last-child { width: 48px; }
+.inputs .remove { width: 36px; min-height: 36px; padding: 0; border-color: transparent; font-size: 20px; line-height: 1; color: var(--ink-soft); background: none; }
+.inputs .remove:hover { border-color: var(--edge); color: var(--ink); }
+.inputs tfoot td { border-bottom: 0; }
+.inputs tfoot button { width: calc(100% - 16px); min-height: 34px; }
+.given { font-size: 17px; }
+.lanes { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--lane); }
+.lane-names { display: none; }
+.lane-names div { height: var(--row); display: grid; place-items: center; border-bottom: 1px solid var(--rule); }
+.lane-names div:last-child { border-bottom: 0; }
+.plot { overflow-x: auto; padding: 0 14px; position: relative; }
+.plot-inner { position: relative; }
+.axis, .lane { height: var(--row); position: relative; border-bottom: 1px solid var(--rule); margin: 0 -14px; padding: 0 14px; }
+.lane:last-of-type { border-bottom: 0; }
+.track { position: relative; height: 100%; }
+.lane .track { background: linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / var(--unit) 100%; }
+.tick { position: absolute; bottom: 4px; transform: translateX(-50%); font: 14px/1 var(--font-figures); color: var(--ink-soft); }
+.tick::after { content: ""; position: absolute; left: 50%; bottom: -4px; height: 3px; border-left: 1px solid var(--edge); }
+.seg { position: absolute; top: 9px; bottom: 9px; overflow: hidden; display: grid; place-items: center; font: 600 14px/1 var(--font-figures); white-space: nowrap; forced-color-adjust: none; }
+.seg.run { background: var(--accent); color: var(--on-accent); border-right: 1px solid var(--lane); }
+.seg.now { top: 5px; bottom: 5px; }
+.seg.wait { top: 17px; bottom: 17px; background: repeating-linear-gradient(135deg, var(--edge) 0 1.5px, transparent 1.5px 6px); }
+.seg.idle { border: 1px dashed var(--edge); color: var(--ink-soft); font-weight: 400; }
+.seg.is-tight { font-size: 0; }
+.arrival { position: absolute; top: 5px; bottom: 5px; border-left: 3px solid var(--ink); margin-left: -1px; z-index: 1; }
+.cursor { position: absolute; top: var(--row); bottom: 0; border-left: 2px solid var(--wrong); margin-left: -1px; z-index: 2; }
+@media (max-width: 1080px) {
+  .inputs { border: 0; }
+  .lanes { grid-template-columns: 52px minmax(0, 1fr); border-block: 1px solid var(--rule); }
+  .lane-names { display: block; background: var(--sheet); border-right: 1px solid var(--rule); }
+}

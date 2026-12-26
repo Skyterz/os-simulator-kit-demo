@@ -1,0 +1,28 @@
+.worksheet { grid-template-columns: minmax(0, 1fr) 380px; }
+.plot { overflow-x: auto; background: var(--lane); padding: 8px 14px 16px; border-right: 1px solid var(--rule); }
+.worksheet .results { border-left: 0; }
+.stripes th, .stripes td { border: 0; padding: 0 4px; height: 52px; }
+.stripes thead th, .stripes thead td { height: 40px; font-size: 15px; }
+.stripes tbody th { width: 84px; font-size: 14px; font-weight: 400; color: var(--ink-soft); text-align: left; }
+.stripes thead td:first-child { width: 84px; }
+.paired th:nth-child(2n+4), .paired td:nth-child(2n+4) { padding-left: 16px; }
+.chunk { display: grid; place-items: center; height: 44px; forced-color-adjust: none; }
+.chunk b { font: 600 18px/1 var(--font-figures); padding: 3px 6px; }
+.chunk.data { background: var(--accent); color: var(--on-accent); }
+.chunk.mirror { background: var(--accent-soft); border: 2px solid var(--accent); }
+.chunk.parity { background: repeating-linear-gradient(135deg, var(--edge) 0 1.5px, var(--sheet) 1.5px 7px); border: 1px solid var(--edge); }
+.chunk.parity b { background: var(--sheet); }
+.legend .chunk { display: inline-block; width: 26px; height: 16px; vertical-align: -3px; }
+.results th { text-align: left; padding-left: 16px; width: 58%; }
+.results tr:last-child > * { border-bottom: 0; }
+.results tr:first-child td { font: 600 24px/1 var(--font-figures); }
+.empty { padding: 70px 20px; text-align: center; color: var(--ink-soft); }
+.capacity { display: flex; height: 22px; }
+.capacity .chunk { height: 100%; flex: 1 1 0; min-width: 0; }
+.capacity .chunk.data { flex: none; }
+.unavailable { display: block; text-align: left; font-size: 14px; color: var(--ink-soft); }
+@media (max-width: 1080px) {
+  .worksheet { grid-template-columns: minmax(0, 1fr); }
+  .plot { border-right: 0; }
+  .worksheet .results { border-top: 1px solid var(--rule); }
+}

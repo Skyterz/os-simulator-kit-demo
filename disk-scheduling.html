@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title.disk">Disk scheduling simulator</title>
+  <meta name="description" content="Draw the head path of FCFS, SSTF, SCAN, LOOK, C-SCAN and C-LOOK, compare the total movement and practice with random exercises.">
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/kit.css">
+  <link rel="stylesheet" href="assets/css/disk.css">
+  <link rel="stylesheet" href="assets/css/print.css">
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/core/rules.js"></script>
+  <script src="assets/js/core/disk.js"></script>
+  <script src="assets/js/ui/kit.js"></script>
+  <script src="assets/js/ui/disk.js" defer></script>
+</head>
+<body data-page="disk">
+  <noscript>This simulator needs JavaScript.</noscript>
+  <header class="kit-header"></header>
+  <main>
+    <div class="page-head">
+      <div>
+        <h1 data-i18n="name.disk"></h1>
+        <p id="intro"></p>
+      </div>
+      <div class="tools" id="tools"></div>
+    </div>
+
+    <fieldset class="modes" id="modes"></fieldset>
+    <section class="sheet" data-i18n-label="name.disk">
+      <div class="sheet-options">
+        <fieldset class="choices" id="algorithms"></fieldset>
+        <fieldset class="choices" id="direction"></fieldset>
+        <div class="field">
+          <label for="last" data-i18n="disk.field.last"></label>
+          <input type="text" id="last" inputmode="numeric" autocomplete="off" maxlength="60" aria-describedby="errors">
+        </div>
+        <div class="field">
+          <label for="head" data-i18n="disk.field.head"></label>
+          <input type="text" id="head" inputmode="numeric" autocomplete="off" maxlength="60" aria-describedby="errors">
+        </div>
+        <div class="field wide">
+          <label for="requests" data-i18n="disk.field.requests"></label>
+          <input type="text" id="requests" inputmode="text" autocomplete="off" maxlength="800" aria-describedby="errors">
+        </div>
+        <p class="rule" id="rule"></p>
+      </div>
+      <ul class="errors" id="errors" hidden></ul>
+      <div class="answers" id="answers" hidden></div>
+      <div class="worksheet" id="worksheet">
+        <table class="order" id="order"></table>
+        <div class="plot" id="plot"></div>
+        <table class="results" id="results"></table>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="player practice-bar" id="practice-bar" hidden></div>
+      <div class="player" id="player-bar">
+        <div id="player" class="player-controls"></div>
+        <p class="narration" id="narration"></p>
+      </div>
+    </section>
+
+    <section class="sheet" id="compare-section">
+      <h2 data-i18n="disk.compare"></h2>
+      <div class="scroll" tabindex="0" role="group" data-i18n-label="disk.compare">
+        <table class="compare" id="compare"></table>
+      </div>
+      <p class="note" id="conclusion"></p>
+    </section>
+
+    <section class="sheet" id="steps-section">
+      <h2 data-i18n="player.all"></h2>
+      <ol class="steps" id="steps"></ol>
+    </section>
+
+    <section class="conventions">
+      <h2 data-i18n="common.rules"></h2>
+      <p data-i18n="disk.conventions"></p>
+    </section>
+  </main>
+</body>
+</html>

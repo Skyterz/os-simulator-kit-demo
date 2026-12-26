@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title.translation">Address translation simulator</title>
+  <meta name="description" content="Translate a logical address into a physical one with an editable page table. See the page, the offset, the frame and page faults worked out in three steps.">
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/kit.css">
+  <link rel="stylesheet" href="assets/css/translation.css">
+  <link rel="stylesheet" href="assets/css/print.css">
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/core/rules.js"></script>
+  <script src="assets/js/core/paging.js"></script>
+  <script src="assets/js/ui/kit.js"></script>
+  <script src="assets/js/ui/translation.js" defer></script>
+</head>
+<body data-page="translation">
+  <noscript>This simulator needs JavaScript.</noscript>
+  <header class="kit-header"></header>
+  <main>
+    <div class="page-head">
+      <div>
+        <h1 data-i18n="name.translation"></h1>
+        <p id="intro"></p>
+      </div>
+      <div class="tools" id="tools"></div>
+    </div>
+
+    <section class="sheet" data-i18n-label="name.translation">
+      <div class="sheet-options">
+        <div class="field">
+          <label for="pageSize" data-i18n="translation.field.pageSize"></label>
+          <input type="text" id="pageSize" inputmode="numeric" autocomplete="off" maxlength="60" aria-describedby="errors">
+        </div>
+        <div class="field">
+          <label for="address" data-i18n="translation.field.address"></label>
+          <input type="text" id="address" inputmode="numeric" autocomplete="off" maxlength="60" aria-describedby="errors">
+        </div>
+      </div>
+      <ul class="errors" id="errors" hidden></ul>
+      <div class="worksheet">
+        <table class="inputs" id="page-table"></table>
+        <div class="working" id="working"></div>
+      </div>
+    </section>
+
+
+    <section class="conventions">
+      <h2 data-i18n="common.rules"></h2>
+      <p data-i18n="translation.conventions"></p>
+    </section>
+  </main>
+</body>
+</html>

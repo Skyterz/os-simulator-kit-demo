@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title.cpu">CPU scheduling simulator</title>
+  <meta name="description" content="Solve FCFS, SJF, SRTF, Round Robin and priority scheduling step by step, with a Gantt chart, waiting and turnaround times, and a practice mode.">
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/kit.css">
+  <link rel="stylesheet" href="assets/css/cpu.css">
+  <link rel="stylesheet" href="assets/css/print.css">
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/core/rules.js"></script>
+  <script src="assets/js/core/cpu.js"></script>
+  <script src="assets/js/ui/kit.js"></script>
+  <script src="assets/js/ui/cpu.js" defer></script>
+</head>
+<body data-page="cpu">
+  <noscript>This simulator needs JavaScript.</noscript>
+  <header class="kit-header"></header>
+  <main>
+    <div class="page-head">
+      <div>
+        <h1 data-i18n="name.cpu"></h1>
+        <p id="intro"></p>
+      </div>
+      <div class="tools" id="tools"></div>
+    </div>
+
+    <fieldset class="modes" id="modes"></fieldset>
+    <section class="sheet" data-i18n-label="name.cpu">
+      <div class="sheet-options">
+        <fieldset class="choices" id="algorithms"></fieldset>
+        <div class="field" id="quantum-field">
+          <label for="quantum" data-i18n="cpu.quantum"></label>
+          <input type="text" id="quantum" inputmode="numeric" autocomplete="off" maxlength="60" aria-describedby="errors">
+        </div>
+        <p class="rule" id="rule"></p>
+      </div>
+      <ul class="errors" id="errors" hidden></ul>
+      <div class="worksheet">
+        <table class="inputs" id="inputs"></table>
+        <div class="lanes">
+          <div class="lane-names" id="lane-names" aria-hidden="true"></div>
+          <div class="plot" id="plot" tabindex="0" role="group" data-i18n-label="cpu.chart"></div>
+        </div>
+        <table class="results" id="results"></table>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="player practice-bar" id="practice-bar" hidden></div>
+      <div class="player" id="player-bar">
+        <div id="player" class="player-controls"></div>
+        <p class="narration" id="narration"></p>
+      </div>
+    </section>
+
+    <section class="sheet" id="compare-section">
+      <h2 data-i18n="cpu.compare"></h2>
+      <div class="scroll" tabindex="0" role="group" data-i18n-label="cpu.compare">
+        <table class="compare" id="compare"></table>
+      </div>
+      <p class="note" id="conclusion"></p>
+    </section>
+
+    <section class="sheet" id="steps-section">
+      <h2 data-i18n="player.all"></h2>
+      <ol class="steps" id="steps"></ol>
+    </section>
+
+    <section class="conventions">
+      <h2 data-i18n="common.rules"></h2>
+      <p data-i18n="cpu.conventions"></p>
+    </section>
+  </main>
+</body>
+</html>

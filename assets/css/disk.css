@@ -1,0 +1,33 @@
+.worksheet { --row: 38px; --left: 150px; --right: 210px; }
+.worksheet thead th { height: 44px; font-size: 15px; }
+.order { border-right: 1px solid var(--rule); }
+.order .pid { font-size: 17px; }
+.worksheet .now td, .worksheet .now th { background: var(--accent-soft); }
+.plot { position: relative; background: var(--lane); padding: 0 26px; min-height: 180px; }
+.plot .blank { inset: 0; }
+.axis { position: relative; height: 44px; border-bottom: 1px solid var(--rule); }
+.tick { position: absolute; bottom: 8px; transform: translateX(-50%); font: 14px/1 var(--font-figures); color: var(--ink-soft); }
+.path { display: block; width: 100%; overflow: visible; }
+.gridline { stroke: var(--grid); }
+.move { stroke: var(--accent); stroke-width: 2; }
+.move.jump { stroke-dasharray: 5 5; }
+.stop { fill: var(--accent); stroke: var(--lane); stroke-width: 2; }
+.stop.start, .stop.edge { fill: var(--lane); stroke: var(--accent); }
+.stop-label { font: 600 14px var(--font-figures); fill: var(--ink); paint-order: stroke; stroke: var(--lane); stroke-width: 4px; }
+.legend svg { vertical-align: -2px; margin-right: 6px; }
+#direction[disabled] label:not(:has(:checked)) { display: none; }
+.answers { display: flex; flex-wrap: wrap; gap: 16px 24px; padding: 24px 16px; background: var(--lane); }
+.answer-field { display: grid; gap: 6px; }
+.answer-field:first-child { flex: 1 1 320px; }
+.answer-field .mark { display: block; }
+.answer-field input { width: 100%; }
+.compare .bar-row { text-align: left; padding: 6px 0; }
+.bar { height: 14px; min-width: 2px; background: var(--accent); forced-color-adjust: none; }
+.bar-row small { display: block; margin-top: 4px; font-size: 13px; font-weight: 400; color: var(--ink-soft); }
+.compare { min-width: 560px; }
+@media (max-width: 1080px) {
+  .order { display: none; }
+  .results { border-top: 1px solid var(--rule); }
+  .worksheet .results .pid { width: auto; }
+  .results tfoot th[scope] { text-align: center; }
+}

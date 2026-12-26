@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found - OS Algorithms Simulator Kit</title>
+  <!-- The styles are here because this page can be shown at any address, where relative files would not load. -->
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; margin: 0; }
+    body { font: 17px/1.6 "Segoe UI", system-ui, sans-serif; color: light-dark(#14221a, #e7efe9); background: light-dark(#e6ece3, #0f1612); }
+    header { padding: 14px 24px; background: light-dark(#123f30, #0a241b); color: #f2f8f4; }
+    header, h1 { font-family: Bahnschrift, "DIN Alternate", "Segoe UI", system-ui, sans-serif; font-weight: 600; }
+    main { max-width: 640px; margin: 48px 24px; }
+    h1 { font-size: 32px; line-height: 1.2; }
+    p { margin-top: 12px; }
+    a { display: inline-block; margin-top: 24px; padding: 10px 18px; border-radius: 3px; font-weight: 600; text-decoration: none; background: light-dark(#0d5c43, #74d3a9); color: light-dark(#ffffff, #0b1a13); }
+    a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; outline-color: light-dark(#0d5c43, #74d3a9); }
+  </style>
+</head>
+<body>
+  <header>OS Algorithms Simulator Kit</header>
+  <main>
+    <h1>Page not found</h1>
+    <p>This address does not exist. The six simulators are on the home page.</p>
+    <p lang="es">Esta dirección no existe. Los seis simuladores están en la página de inicio.</p>
+    <a id="home" href="./">Go to the simulators</a>
+  </main>
+  <script>
+    /* "./" is right for a wrong file name. Deeper addresses need the root of the site. */
+    const [, first, ...rest] = location.pathname.split('/');
+    if (rest.length > 1) document.getElementById('home').href = location.hostname.endsWith('.github.io') ? '/' + first + '/' : '/';
+  </script>
+</body>
+</html>

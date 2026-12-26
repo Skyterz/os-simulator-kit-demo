@@ -1,0 +1,34 @@
+/*
+ * Colors and type for the whole kit. Edit this file only.
+ * Each color is light-dark(light theme, dark theme).
+ */
+:root {
+  color-scheme: light dark;
+
+  --page: light-dark(#e6ece3, #0f1612);
+  --sheet: light-dark(#fcfdfb, #17201b);
+  --lane: light-dark(#f1f6ee, #1b2620);
+  --grid: light-dark(#cddcc9, #2d3d34);
+  --rule: light-dark(#a9bba6, #3f5348);
+  --edge: light-dark(#6c8070, #7d9386);
+
+  --ink: light-dark(#14221a, #e7efe9);
+  --ink-soft: light-dark(#46574c, #abbcb1);
+
+  --accent: light-dark(#0d5c43, #74d3a9);
+  --on-accent: light-dark(#ffffff, #0b1a13);
+  --accent-soft: light-dark(#cfe5d9, #234739);
+
+  --band: light-dark(#123f30, #0a241b);
+  --on-band: light-dark(#f2f8f4, #e7efe9);
+
+  --wrong: light-dark(#a8231c, #ff9d92);
+  --wrong-soft: light-dark(#fae6e3, #43211d);
+
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-figures: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Segoe UI", system-ui, sans-serif;
+
+  --radius: 3px;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }

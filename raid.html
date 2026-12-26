@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title.raid">RAID calculator</title>
+  <meta name="description" content="Calculate usable capacity, efficiency and fault tolerance of RAID 0, 1, 5, 6 and 10, and see where data and parity are stored on each disk.">
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/kit.css">
+  <link rel="stylesheet" href="assets/css/raid.css">
+  <link rel="stylesheet" href="assets/css/print.css">
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/core/rules.js"></script>
+  <script src="assets/js/core/raid.js"></script>
+  <script src="assets/js/ui/kit.js"></script>
+  <script src="assets/js/ui/raid.js" defer></script>
+</head>
+<body data-page="raid">
+  <noscript>This simulator needs JavaScript.</noscript>
+  <header class="kit-header"></header>
+  <main>
+    <div class="page-head">
+      <div>
+        <h1 data-i18n="name.raid"></h1>
+        <p id="intro"></p>
+      </div>
+      <div class="tools" id="tools"></div>
+    </div>
+
+    <section class="sheet" data-i18n-label="name.raid">
+      <div class="sheet-options">
+        <fieldset class="choices" id="algorithms"></fieldset>
+        <div class="field">
+          <label for="disks" data-i18n="raid.field.disks"></label>
+          <input type="text" id="disks" inputmode="numeric" autocomplete="off" maxlength="60" aria-describedby="errors">
+        </div>
+        <div class="field">
+          <label for="size" data-i18n="raid.field.size"></label>
+          <input type="text" id="size" inputmode="numeric" autocomplete="off" maxlength="60" aria-describedby="errors">
+        </div>
+        <p class="rule" id="rule"></p>
+      </div>
+      <ul class="errors" id="errors" hidden></ul>
+      <div class="worksheet">
+        <div class="plot" id="plot" tabindex="0" role="group" data-i18n-label="raid.layout"></div>
+        <table class="results" id="results"></table>
+      </div>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <section class="sheet" id="compare-section">
+      <h2 data-i18n="raid.compare"></h2>
+      <div class="scroll" tabindex="0" role="group" data-i18n-label="raid.compare">
+        <table class="compare" id="compare"></table>
+      </div>
+    </section>
+
+    <section class="conventions">
+      <h2 data-i18n="common.rules"></h2>
+      <p data-i18n="raid.conventions"></p>
+    </section>
+  </main>
+</body>
+</html>
